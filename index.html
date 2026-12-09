@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Community Fire Analysis · Wildfire risk and rural water supply mapping</title>
-<meta name="description" content="Community Fire Analysis maps wildfire risk house by house from Ontario's open LiDAR and plans rural firefighting water supply by road, for fire departments, local boards and residents. Built in Searchmont, Ontario.">
+<title>Community Fire Analysis · Wildfire risk, fire weather and rural water supply</title>
+<meta name="description" content="Community Fire Analysis maps wildfire risk house by house from Ontario's open LiDAR, reads decades of local fire-weather records, and plans rural firefighting water supply by road, for fire departments, local boards and residents. Built in Searchmont, Ontario.">
 <meta property="og:title" content="Community Fire Analysis">
-<meta property="og:description" content="Wildfire risk mapped house by house, and rural firefighting water planned by road. Built in Searchmont, Ontario.">
+<meta property="og:description" content="Wildfire risk mapped house by house, local fire-weather history, and rural firefighting water planned by road. Built in Searchmont, Ontario.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://community-fire-analysis.com/">
 <meta property="og:image" content="https://community-fire-analysis.com/img/firesmart-demo.png">
@@ -14,7 +14,7 @@
 <link rel="canonical" href="https://community-fire-analysis.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4d3a'/%3E%3Cpath d='M16 5c3 5 7 7 7 13a7 7 0 0 1-14 0c0-4 2-6 4-8 0 3 1 4 3 5 0-4-1-7 0-10z' fill='%23f97c3c'/%3E%3C/svg%3E">
 <!-- Bump ?v= whenever css or js changes, so browsers don't pair a new page with cached old files. -->
-<link rel="stylesheet" href="css/styles.css?v=1">
+<link rel="stylesheet" href="css/styles.css?v=2">
 <script>
   try {
     var t = localStorage.getItem('theme');
@@ -37,10 +37,10 @@
       <span class="brand-name"><strong>Community Fire Analysis</strong><small>Searchmont, Ontario</small></span>
     </a>
     <nav class="nav" aria-label="Sections">
-      <a href="#why">Why it matters</a>
       <a href="#services">What we do</a>
       <a href="#firesmart">LiDAR assessment</a>
-      <a href="#water">Water supply atlas</a>
+      <a href="#weather">Fire weather</a>
+      <a href="#water">Water atlas</a>
       <a href="#process">How we work</a>
       <a href="#about">About</a>
       <a href="#contact" class="nav-cta">Contact</a>
@@ -57,11 +57,12 @@
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <p class="eyebrow">Wildfire risk · Rural water supply · Open data</p>
+        <p class="eyebrow">Wildfire risk · Fire weather · Rural water supply</p>
         <h1>Wildfire risk, mapped <em>house by house</em>.</h1>
-        <p class="lede">Community Fire Analysis turns Ontario's open LiDAR, road and building data into plain-language
-          maps that rural fire departments, local boards and residents can act on: which homes to visit first, and
-          where new firefighting water would help most.</p>
+        <p class="lede">Community Fire Analysis turns Ontario's open LiDAR, fire-weather, road and building data into
+          plain-language maps and charts that rural fire departments, local boards and residents can act on: which
+          homes to visit first, when the woods are most likely to burn, and where new firefighting water would help
+          most.</p>
         <div class="cta">
           <a class="btn primary" href="#firesmart">See the Searchmont results</a>
           <a class="btn" href="#contact">Talk about your community</a>
@@ -203,13 +204,20 @@
           answers in the form people need them: a ranked visit list, a report an owner can read at the kitchen table,
           and a map a board can discuss at a public meeting.</p>
       </div>
-      <div class="grid g4">
+      <div class="grid svc-grid">
         <article class="card svc ember">
           <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-dasharray="2 2.4"/><circle cx="12" cy="12" r="6"/><path d="M8.6 13.2L12 10l3.4 3.2V16H8.6z"/></svg></span>
           <h3>Neighbourhood wildfire assessment</h3>
           <p>Every house scored against the Home Ignition Zone from airborne LiDAR: tree canopy and ladder fuel within
             10 m and 30 m, branches over the roof, outbuildings close to the wall, and slope.</p>
           <a href="#firesmart">See the Searchmont assessment <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="card svc sun">
+          <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 16.5v-6"/><path d="M17.5 6h3M17.5 10h3"/></svg></span>
+          <h3>Local fire-weather history</h3>
+          <p>Decades of noon fire-weather observations from the stations around your area, turned into plain answers:
+            how often fire weather turns severe, in which weeks, and whether that is changing.</p>
+          <a href="#weather">See the crossover study <span aria-hidden="true">→</span></a>
         </article>
         <article class="card svc water">
           <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3s-5 5.8-5 9a5 5 0 0 0 10 0c0-3.2-5-9-5-9z"/><path d="M3 21c2.5 0 2.5-1.5 5-1.5s2.5 1.5 5 1.5 2.5-1.5 5-1.5 2.5 1.5 3 1.5"/></svg></span>
@@ -400,8 +408,130 @@
     </div>
   </section>
 
-  <!-- CASE STUDY 2: WATER SOURCE ATLAS -->
-  <section id="water">
+  <!-- CASE STUDY 2: FIRE-WEATHER CROSSOVER -->
+  <section id="weather">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Case study · Fire weather, 1962–2026</p>
+        <h2>Crossover days near Searchmont</h2>
+        <p class="sub">Fire crews have a rule of thumb: when the noon temperature in °C meets or passes the relative
+          humidity in %, fine fuels dry out fast and fires can behave unpredictably. We went through 65 fire seasons of
+          noon observations from six federal weather stations around Searchmont to see how often that happens, when,
+          and what it means for the timing of FireSmart work.</p>
+      </div>
+
+      <div class="card dash">
+        <div class="dash-head">
+          <div>
+            <div class="proj-badge xov-badge" role="img" aria-label="Fire-weather crossover badge: a rising temperature line crossing a falling humidity line">
+              <svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
+                <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".45"/>
+                <path d="M14 22 L50 42" fill="none" class="xov-rh" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3.5 3"/>
+                <path d="M14 44 L50 20" fill="none" class="xov-t" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="32" cy="32" r="4.6" class="xov-dot"/>
+              </svg>
+              <div>
+                <strong>Fire-weather crossover history</strong>
+                <span>Six federal stations, 44–145 km away</span>
+              </div>
+            </div>
+            <p class="cite-note">Crossover: noon temperature (°C) at or above noon relative humidity (%). Observations
+              from the Canadian Wildland Fire Information System, Natural Resources Canada.</p>
+          </div>
+          <div class="dash-links">
+            <a class="btn primary" href="https://searchmont-analytics.github.io/cross-over-visuals/" target="_blank" rel="noopener">Open the crossover story ↗</a>
+            <small>An interactive story with six charts and a table of every crossover day since 1962.</small>
+          </div>
+        </div>
+
+        <div class="tiles mini">
+          <div class="tile"><div class="tile-k">Crossover days, 6 stations</div><div class="tile-v"><span data-count="89">89</span></div></div>
+          <div class="tile"><div class="tile-k">In April, May or June</div><div class="tile-v"><span data-count="87">87</span><small>of 89</small></div></div>
+          <div class="tile"><div class="tile-k">At Sault Ste. Marie A</div><div class="tile-v"><span data-count="8">8</span><small>in 65 seasons</small></div></div>
+          <div class="tile"><div class="tile-k">Hottest crossover</div><div class="tile-v">36.8<small>°C · 7 July 1988</small></div></div>
+        </div>
+
+        <div class="grid g2 charts">
+          <figure class="panel">
+            <figcaption><b>Low by the water, routine inland</b><span>Crossover days per 10 full fire seasons, by station</span></figcaption>
+            <p class="key"><span><i class="cool"></i>By Lake Superior or the St. Marys River</span><span><i></i>Inland</span></p>
+            <div class="hbars sbars" id="xovStations"></div>
+            <p class="note">Faded bars have fewer than 15 seasons of data, so treat them as rough. Searchmont is inland
+              and higher than the Sault airport, so its own rate is likely somewhere between the two ends.</p>
+          </figure>
+          <figure class="panel">
+            <figcaption><b>Almost every crossover comes before green-up</b><span>Crossover days by month, all six stations</span></figcaption>
+            <p class="key"><span><i></i>April to June, before green-up</span><span><i class="dim"></i>Rest of the season</span></p>
+            <div class="cols" id="xovMonths"></div>
+            <p class="note">87 of the 89 fell in April, May or June, while last year's grass and leaf litter are dry and
+              the new leaves aren't out. The other 2 came in the July 1988 heat wave at Sault Ste. Marie A.</p>
+          </figure>
+          <figure class="panel">
+            <figcaption><b>More close calls at the Sault in the 2020s</b><span>Near-crossover days per season at Sault Ste. Marie A, by decade</span></figcaption>
+            <p class="key"><span><i></i>2020 to 2026</span><span><i class="dim"></i>Earlier decades</span></p>
+            <div class="cols" id="xovDecades"></div>
+            <p class="note">Near-crossover means humidity within 10 points of the temperature: 4.0 a season from 2020 to
+              2026, against 2.1 from 1962 to 2019. Seven seasons is a short run, so this is one to watch rather than a
+              proven trend.</p>
+          </figure>
+          <figure class="panel">
+            <figcaption><b>Fine fuels are tinder-dry on crossover days</b><span>Fine Fuel Moisture Code (FFMC), 87 days with a reading</span></figcaption>
+            <div class="ffmc">
+              <div class="ffmc-v">93.3<small>median FFMC</small></div>
+              <div class="meter">
+                <div class="top"><span>Days at 92 or above</span><b>78 of 87 · 90%</b></div>
+                <div class="track"><div class="fill" id="xovFfmc" data-w="89.7"></div></div>
+              </div>
+            </div>
+            <p class="note">At an FFMC of 92 and up, fine fuels like dry grass and needle litter catch easily from
+              embers.</p>
+          </figure>
+        </div>
+        <noscript><p class="note">Turn on JavaScript to see the charts.</p></noscript>
+      </div>
+
+      <div class="split">
+        <div class="card how">
+          <h3>How the analysis works</h3>
+          <dl class="method">
+            <div><dt>Source</dt><dd>The standard noon fire-weather observation, April 1 to October 31, from the
+              Canadian Wildland Fire Information System's station files for the 1960s to the 2020s, plus its live
+              station feed for 2026.</dd></div>
+            <div><dt>Stations</dt><dd>Sault Ste. Marie A (44 km SW), Montreal River (68 km N), Lake Superior PP
+              (121 km NNW), Elliot Lake A (124 km ESE), Chapleau A (131 km NE) and Wawa A (145 km N). Renumbered
+              stations are joined into one record, with each day counted once.</dd></div>
+            <div><dt>The rule</dt><dd>Crossover is noon temperature in °C at or above noon relative humidity in %.
+              Near-crossover is humidity within 10 points of the temperature. Fuel codes are the CWFIS values for
+              each day.</dd></div>
+            <div><dt>Limits, stated</dt><dd>Federal stations only: Ontario's provincial fire-weather stations aren't
+              in the public files. Gaps in each station's record are listed on the story page rather than filled
+              in.</dd></div>
+          </dl>
+        </div>
+        <figure class="shot">
+          <a href="https://searchmont-analytics.github.io/cross-over-visuals/" target="_blank" rel="noopener"><img src="img/crossover-story.png" alt="The crossover story page: four figure tiles, then a scatter chart of every crossover day, noon temperature against noon relative humidity, coloured by station, above the line where temperature equals humidity" loading="lazy" width="980" height="1290"></a>
+          <figcaption>The story page: every crossover day plotted against the line where temperature equals humidity.
+            Select the image to open it.</figcaption>
+        </figure>
+      </div>
+
+      <div class="card fs-use means">
+        <h3>What it means for Searchmont</h3>
+        <ul>
+          <li><b>Expect more than the airport shows</b>The village is inland and higher than Sault Ste. Marie A, away from the river's moist air.</li>
+          <li><b>Noon readings undercount</b>Temperature usually peaks and humidity bottoms out between 2 and 5 pm, so real crossover days are more common than these counts.</li>
+          <li><b>It can reach the lakeshore</b>From May 27 to June 4, 2023, Sault Ste. Marie A crossed on 3 days, its first since 1988. Lake Superior PP crossed on 3 and Wawa A on 2.</li>
+          <li><b>The window is late April to June</b>That is the time to finish FireSmart clean-up around homes, before the woods green up.</li>
+        </ul>
+        <p class="fine">Data: Canadian Wildland Fire Information System, Natural Resources Canada, Canadian Forest
+          Service. Noon observations understate the afternoon peak. Station records have gaps, listed in full on the
+          story page.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDY 3: WATER SOURCE ATLAS -->
+  <section id="water" class="band">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Case study · Searchmont Fire Department response area</p>
@@ -482,19 +612,20 @@
   </section>
 
   <!-- HOW WE WORK -->
-  <section id="process" class="band">
+  <section id="process">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">How we work</p>
         <h2>From open data to a conversation at each door</h2>
-        <p class="sub">Both Searchmont projects follow the same five steps. The methods are open source, so a board or
+        <p class="sub">The Searchmont projects all follow the same five steps. The methods are open source, so a board or
           department can see exactly how every number was produced.</p>
       </div>
       <ol class="process">
         <li><span class="n">01</span><h3>Set the questions</h3><p>Start with the area and what the department or board
           needs to decide: who to visit first, where water is short, what to tell residents.</p></li>
-        <li><span class="n">02</span><h3>Gather the data</h3><p>Ontario's classified LiDAR, the Ontario Road Network
-          and building footprints, plus what only locals know: drafting sites, private access roads, seasonal water.</p></li>
+        <li><span class="n">02</span><h3>Gather the data</h3><p>Ontario's classified LiDAR, fire-weather records, the
+          Ontario Road Network and building footprints, plus what only locals know: drafting sites, private access
+          roads, seasonal water.</p></li>
         <li><span class="n">03</span><h3>Score and map</h3><p>Thresholds sit in one configuration file, so they can be
           tuned with your fire department or FireSmart representative without rewriting code.</p></li>
         <li><span class="n">04</span><h3>Check it on the ground</h3><p>Results are reviewed with people who know the
@@ -506,7 +637,7 @@
   </section>
 
   <!-- FOR RESIDENTS -->
-  <section id="residents">
+  <section id="residents" class="band">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">For residents</p>
@@ -514,7 +645,7 @@
         <p class="sub">The hazard sits close to the house, not out in the bush. That is good news: the ring that matters
           most is the one an owner can change in a weekend.</p>
       </div>
-      <div class="grid g3">
+      <div class="grid g4 tips">
         <article class="card tipcard">
           <p class="big">36%</p>
           <p class="big-d">of houses had branches over the roof</p>
@@ -536,6 +667,13 @@
           <p>Space out trees within 10 m, and remove the low branches and brush (ladder fuel) that let a ground fire
             climb into the canopy.</p>
         </article>
+        <article class="card tipcard">
+          <p class="big">98%</p>
+          <p class="big-d">of crossover days near Searchmont came in April, May or June</p>
+          <h3>Do it before green-up</h3>
+          <p>Severe fire weather comes in spring, while last year's grass and leaf litter are dry and the new leaves
+            aren't out. Finish clean-up around the house early in the season.</p>
+        </article>
       </div>
       <div class="card res-cta">
         <div>
@@ -552,7 +690,7 @@
   </section>
 
   <!-- ABOUT -->
-  <section id="about" class="band">
+  <section id="about">
     <div class="wrap about">
       <div class="about-photos">
         <figure>
@@ -594,7 +732,7 @@
   </section>
 
   <!-- CONTACT -->
-  <section id="contact">
+  <section id="contact" class="band">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Contact</p>
@@ -617,6 +755,7 @@
           <fieldset>
             <legend>Interested in</legend>
             <label class="ck"><input type="checkbox" name="want" value="Neighbourhood wildfire assessment" checked>Neighbourhood wildfire assessment</label>
+            <label class="ck"><input type="checkbox" name="want" value="Fire-weather history">Fire-weather history</label>
             <label class="ck"><input type="checkbox" name="want" value="Water supply atlas">Water supply atlas</label>
             <label class="ck"><input type="checkbox" name="want" value="My property's result">My property's result</label>
             <label class="ck"><input type="checkbox" name="want" value="Access to the 2024 Searchmont map">Access to the 2024 Searchmont map</label>
@@ -631,6 +770,7 @@
           <a class="btn" id="mailLink" href="mailto:carrie.aiden.travis@gmail.com">Email us</a>
           <ul class="list links">
             <li><a href="https://searchmont-analytics.github.io/smt-firesmart-assessment-lidar/" target="_blank" rel="noopener">FireSmart LiDAR demo map ↗</a></li>
+            <li><a href="https://searchmont-analytics.github.io/cross-over-visuals/" target="_blank" rel="noopener">Crossover days near Searchmont ↗</a></li>
             <li><a href="https://searchmont-analytics.github.io/smt_water_sources/" target="_blank" rel="noopener">Water source evaluation atlas ↗</a></li>
           </ul>
         </div>
@@ -645,6 +785,8 @@
     <div class="foot-notes">
       <p>Independent; not affiliated with or endorsed by FireSmart Canada. Remote screening does not replace an on-site
         assessment, and coverage estimates are not certified response times.</p>
+      <p>Fire-weather observations: Canadian Wildland Fire Information System, Natural Resources Canada, Canadian
+        Forest Service.</p>
       <p>Contains information licensed under the Open Government Licence – Ontario. Building footprints © Microsoft,
         ODbL. Assessed values from the 2018 Searchmont Local Services Board assessment roll.</p>
       <p>Privacy: this site sets no cookies and does not track visitors.</p>
@@ -654,6 +796,6 @@
 </footer>
 
 <div class="tip" id="tip" role="tooltip" hidden></div>
-<script src="js/site.js?v=1"></script>
+<script src="js/site.js?v=2"></script>
 </body>
 </html>

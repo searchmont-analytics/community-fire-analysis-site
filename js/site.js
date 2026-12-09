@@ -221,6 +221,56 @@
     });
   }
 
+  /* ---------- fire-weather crossover charts: figures from the published crossover story ---------- */
+  // station, crossover days per 10 full seasons, seasons, crossover days, distance, elevation (m), setting, by the lakes?
+  var XS = [
+    ['Elliot Lake A', 11.7, 6, 7, '124 km ESE', 331, 'Inland airport', false],
+    ['Chapleau A', 10.1, 52, 47, '131 km NE', 447, 'Inland airport', false],
+    ['Montreal River', 6.9, 4, 2, '68 km N', 535, 'Highland near the Lake Superior shore', true],
+    ['Lake Superior PP', 6.9, 13, 9, '121 km NNW', 401, 'Lake Superior Provincial Park', true],
+    ['Wawa A', 3.4, 48, 16, '145 km N', 288, 'Airport a few km from Lake Superior', true],
+    ['Sault Ste. Marie A', 1.3, 65, 8, '44 km SW', 192, 'Airport beside the St. Marys River', true]
+  ];
+  var XM = [['Apr', 'April', 9], ['May', 'May', 51], ['Jun', 'June', 27], ['Jul', 'July', 2], ['Aug', 'August', 0], ['Sep', 'September', 0], ['Oct', 'October', 0]];
+  var XD = [['1960s', 2.3, 8], ['1970s', 2.0, 10], ['1980s', 3.1, 10], ['1990s', 1.1, 10], ['2000s', 1.8, 10], ['2010s', 2.2, 10], ['2020s', 4.0, 7]];
+  var xStations = $('#xovStations'), xMonths = $('#xovMonths'), xDecades = $('#xovDecades');
+  function colChart(root, rows, val, fmt, label, dim, tipHtml) {
+    var max = Math.max.apply(null, rows.map(val));
+    root.innerHTML = '<div class="cols-plot">' + rows.map(function (r, i) {
+      return '<div class="col' + (dim(r) ? ' dim' : '') + '" tabindex="0" data-i="' + i + '"><span>' + fmt(val(r)) + '</span><i data-h="' + (val(r) / max * 84) + '"></i></div>';
+    }).join('') + '</div><div class="cols-axis" aria-hidden="true">' + rows.map(function (r) { return '<span>' + label(r) + '</span>'; }).join('') + '</div>';
+    $$('.col', root).forEach(function (el) { bindTip(el, function () { return tipHtml(rows[+el.dataset.i]); }); });
+  }
+  if (xStations && xMonths && xDecades) {
+    xStations.innerHTML = XS.map(function (r, i) {
+      return '<div class="hbar' + (r[7] ? ' lake' : '') + (r[2] < 15 ? ' thin' : '') + (i === XS.length - 1 ? ' near' : '') + '" tabindex="0" data-i="' + i + '"><span class="lab-t">' + r[0] +
+        '</span><div class="track"><div class="fill" data-w="' + (r[1] / 12 * 100) + '"></div></div><span class="val">' + r[1].toFixed(1) + '<small>' + r[2] + ' seasons</small></span></div>';
+    }).join('');
+    $$('.hbar', xStations).forEach(function (el) {
+      var r = XS[+el.dataset.i];
+      bindTip(el, function () {
+        return '<b>' + r[0] + '</b><span>' + r[1].toFixed(1) + ' crossover days per 10 seasons</span><span>' + r[3] + ' crossover days in ' + r[2] + ' seasons</span><span>' + r[6] + ' · ' + r[4] + ' of Searchmont · ' + r[5] + ' m</span>';
+      });
+    });
+    colChart(xMonths, XM, function (r) { return r[2]; }, String, function (r) { return r[0]; }, function (r) { return ['Apr', 'May', 'Jun'].indexOf(r[0]) < 0; },
+      function (r) { return '<b>' + r[1] + '</b><span>' + r[2] + ' crossover day' + (r[2] === 1 ? '' : 's') + ' at the six stations, 1962–2026</span>'; });
+    colChart(xDecades, XD, function (r) { return r[1]; }, function (v) { return v.toFixed(1); }, function (r) { return r[0]; }, function (r) { return r[0] !== '2020s'; },
+      function (r) { return '<b>' + (r[0] === '2020s' ? '2020 to 2026' : r[0]) + '</b><span>' + r[1].toFixed(1) + ' near-crossover days per season at Sault Ste. Marie A</span><span>' + r[2] + ' seasons</span>'; });
+    // Each chart grows when it scrolls into view, so a visitor who lands mid-section still sees them drawn.
+    var xShow = function (root) {
+      $$('.fill', root).forEach(function (el) { el.style.width = el.dataset.w + '%'; });
+      $$('.col i', root).forEach(function (el) { el.style.height = el.dataset.h + '%'; });
+    };
+    var xRoots = [xStations, xMonths, xDecades, $('#xovFfmc').closest('.ffmc')];
+    if (reduced) xRoots.forEach(xShow);
+    else {
+      var xo = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting) { xo.unobserve(en.target); xShow(en.target); } });
+      }, { threshold: 0.2 });
+      xRoots.forEach(function (el) { xo.observe(el); });
+    }
+  }
+
   /* ---------- motion: scroll reveal and cursor glow ---------- */
   if (!reduced) {
     var rv = new IntersectionObserver(function (es) {

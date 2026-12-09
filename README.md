@@ -1,11 +1,15 @@
 # Community Fire Analysis
 
 Source for [community-fire-analysis.com](https://community-fire-analysis.com/): wildfire risk and rural
-water supply analysis for small communities, built around two Searchmont, Ontario case studies.
+water supply analysis for small communities, built around three Searchmont, Ontario case studies.
 
 - **FireSmart LiDAR neighbourhood assessment**: 603 houses scored against the Home Ignition Zone from
   the 2024 Ontario LiDAR lift. Demo map and code:
   [smt-firesmart-assessment-lidar](https://github.com/searchmont-analytics/smt-firesmart-assessment-lidar).
+- **Crossover days near Searchmont**: 65 fire seasons of noon fire-weather observations from six CWFIS
+  stations, counting the days temperature met or passed humidity. Live story and code:
+  [cross-over-visuals](https://github.com/searchmont-analytics/cross-over-visuals). The charts in the
+  site's fire-weather section use the story's published figures, typed into `js/site.js`.
 - **Searchmont water source evaluation atlas**: every building routed by road to water, with clusters
   that could share a cistern. Live atlas and code:
   [smt_water_sources](https://github.com/searchmont-analytics/smt_water_sources).
